@@ -1,0 +1,8 @@
+{
+  "name": "Remix: TPS Plumbing \u0026 Drainage",
+  "description": "Leeds\u0027 Most Trusted Emergency Plumber. Fully insured family-run local plumbing business covering LS6, LS9, LS16, and all surrounding areas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
