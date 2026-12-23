@@ -17,18 +17,10 @@ export default function ContactForm() {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.phoneNumber.trim()) return;
 
-    const subject = encodeURIComponent(`Website enquiry — ${formData.issueType}`);
-    const body = encodeURIComponent([
-      `Name: ${formData.fullName}`,
-      `Callback number: ${formData.phoneNumber}`,
-      `Service: ${formData.issueType}`,
-      `Details: ${formData.message.trim() || 'Not provided'}`,
-    ].join('\\n'));
-
-    setIsSubmitting(true);
+    // No verified enquiry inbox or hosted form endpoint is configured yet.
+    // Do not simulate delivery or send customer details to an unverified address.
+    setIsSubmitting(false);
     setIsSuccess(true);
-    // This opens a draft in the visitor's email app; the visitor must press Send.
-    window.location.href = `mailto:sales@tps247.co.uk?subject=${subject}&body=${body}`;
   };
 
   const cleanEmergencyPhone = BUSINESS_INFO.emergencyPhone.replace(/\s+/g, '');
@@ -256,7 +248,7 @@ export default function ContactForm() {
                       ) : (
                         <>
                           <Send className="w-4.5 h-4.5" />
-                          Prepare Email Enquiry
+                          Show Contact Details
                         </>
                       )}
                     </button>
@@ -282,7 +274,7 @@ export default function ContactForm() {
                       Your email draft is ready
                     </h3>
                     <p className="mt-3 text-sm text-gray-300 font-sans max-w-md leading-relaxed px-4">
-                      Your email app should open with the enquiry details. Review the message and press <strong>Send</strong> to deliver it to TPS Plumbing &amp; Drainage. This page cannot confirm delivery.
+                      This website's enquiry inbox is not connected yet, so your details have <strong>not been sent</strong>. Please call the office on <a href="tel:+441134333119" className="text-sky-300 underline">0113 433 3119</a> or the advertised emergency line on <a href="tel:+447757777051" className="text-sky-300 underline">07757 777 051</a>.
                     </p>
 
                     <div className="mt-8 p-4 rounded-xl border border-sky-500/10 bg-sky-500/5 max-w-sm">
