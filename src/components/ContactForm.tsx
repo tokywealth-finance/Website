@@ -15,21 +15,20 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.phoneNumber) return;
+    if (!formData.fullName.trim() || !formData.phoneNumber.trim()) return;
+
+    const subject = encodeURIComponent(`Website enquiry — ${formData.issueType}`);
+    const body = encodeURIComponent([
+      `Name: ${formData.fullName}`,
+      `Callback number: ${formData.phoneNumber}`,
+      `Service: ${formData.issueType}`,
+      `Details: ${formData.message.trim() || 'Not provided'}`,
+    ].join('\\n'));
 
     setIsSubmitting(true);
-    // Simulate real local database transmission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      // Reset form after a period
-      setFormData({
-        fullName: '',
-        phoneNumber: '',
-        issueType: 'Emergency Leak / Burst Pipe',
-        message: '',
-      });
-    }, 1500);
+    setIsSuccess(true);
+    // This opens a draft in the visitor's email app; the visitor must press Send.
+    window.location.href = `mailto:sales@tps247.co.uk?subject=${subject}&body=${body}`;
   };
 
   const cleanEmergencyPhone = BUSINESS_INFO.emergencyPhone.replace(/\s+/g, '');
@@ -51,7 +50,7 @@ export default function ContactForm() {
             Contact Dave Directly
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-300 font-sans">
-            Need non-emergency maintenance or an instant callback? Fill in our basic form below and Dave will phone you back inside 15 minutes. For water pipe emergency, call directly.
+            Need non-emergency maintenance or a quote? Prepare an email enquiry below. Your email app will open with the details; you must press Send to deliver it. For urgent help, call directly.
           </p>
         </div>
 
@@ -81,7 +80,7 @@ export default function ContactForm() {
                     {BUSINESS_INFO.emergencyPhone}
                   </a>
                   <p className="text-[11px] text-gray-500 font-sans mt-1">
-                    Operative 365 Days. Response in 60 mins.
+                    Advertised emergency service. Call to confirm availability and expected arrival.
                   </p>
                 </div>
               </div>
@@ -173,7 +172,7 @@ export default function ContactForm() {
                         Send an Priority Message
                       </h3>
                       <p className="text-xs text-gray-400 font-sans mt-1">
-                        Dave monitors submissions immediately. Fill in details for quotes and scheduled bookings.
+                        This form prepares an email to the published TPS contact address. No message is sent until you press Send in your email app.
                       </p>
                     </div>
 
@@ -257,14 +256,14 @@ export default function ContactForm() {
                       ) : (
                         <>
                           <Send className="w-4.5 h-4.5" />
-                          Send Instant Inquiry
+                          Prepare Email Enquiry
                         </>
                       )}
                     </button>
                     
                     <div className="text-center">
                       <span className="text-[10px] text-gray-500 font-sans font-medium tracking-wide">
-                        🔐 GDPR Compliant • Personal phone numbers are strictly used solely to contact you regarding this plumbing booking.
+                        Your email app handles the sending. Please include only the information needed to respond to your enquiry.
                       </span>
                     </div>
 
@@ -280,10 +279,10 @@ export default function ContactForm() {
                       <CheckCircle2 className="w-10 h-10 animate-bounce" />
                     </div>
                     <h3 className="text-3xl font-display font-black text-white uppercase tracking-wider">
-                      Message Sent Successfully!
+                      Your email draft is ready
                     </h3>
                     <p className="mt-3 text-sm text-gray-300 font-sans max-w-md leading-relaxed px-4">
-                      Thank you for contacting TPS Plumbing. Dave has received your request and is reviewing the details. He will phone your number inside <strong>15 minutes!</strong>
+                      Your email app should open with the enquiry details. Review the message and press <strong>Send</strong> to deliver it to TPS Plumbing &amp; Drainage. This page cannot confirm delivery.
                     </p>
 
                     <div className="mt-8 p-4 rounded-xl border border-sky-500/10 bg-sky-500/5 max-w-sm">
